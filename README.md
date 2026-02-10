@@ -1,2 +1,2 @@
 # ripley-portfolio
-High-contrast dark theme with ASCII art intro, monospace typography, and experimental layout.
+A high-contrast, dark presentation featuring customizable ASCII art graphics and monospace typography. Includes 4 ASCII art header options: portrait, architecture, spacecraft, and alien. Pure black background with neon green accent color creates a terminal-inspired aesthetic. Minimal layout prioritizes content with experimental typographic treatments and generous negative space. Includes font preloading for performance and modern grid-based structure. Built with vanilla JavaScript and semantic HTML. For engineers seeking an unconventional, tech-forward portfolio that embraces digital/terminal aesthetics over traditional design conventions.
