@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Engineering Resume</title>
+  <meta name="description" content="Engineering Resume" />
+  <meta name="keywords" content="engineering resume" />
+  <meta name="author" content="Alex Engineered" />
+  <link rel="stylesheet" href="https://use.typekit.net/biu0hfr.css">
+  <link rel="stylesheet" href="https://unpkg.com/splitting/dist/splitting.css" />
+  <link rel="stylesheet" href="https://unpkg.com/splitting/dist/splitting-cells.css" />
+  <script src="https://unpkg.com/splitting/dist/splitting.min.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/webfont/1.6.26/webfont.js"></script>
+
+  <style>
+    *,
+    *::after,
+    *::before {
+      box-sizing: border-box;
+    }
+
+    :root {
+      font-size: 18px;
+      --color-text: #fff;
+      --color-bg: #000;
+      --color-link: #61dca3;
+      --color-link-hover: #fff;
+      --color-title: #61dca3;
+    }
+
+    body {
+      margin: 0;
+      color: var(--color-text);
+      background-color: var(--color-bg);
+      font-family: ballinger-mono, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-transform: uppercase;
+    }
+
+    /* Page Loader */
+    .js .loading::before,
+    .js .loading::after {
+      content: '';
+      position: fixed;
+      z-index: 1000;
+    }
+
+    .js .loading::before {
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--color-bg);
+    }
+
+    .js .loading::after {
+      top: 50%;
+      left: 50%;
+      width: 60px;
+      height: 60px;
+      margin: -30px 0 0 -30px;
+      border-radius: 50%;
+      opacity: 0.4;
+      background: var(--color-link);
+      animation: loaderAnim 0.7s linear infinite alternate forwards;
+
+    }
+
+    @keyframes loaderAnim {
+      to {
+        opacity: 1;
+        transform: scale3d(0.5,0.5,1);
+      }
+    }
+
+    a {
+      text-decoration: none;
+      color: var(--color-link);
+      outline: none;
+      cursor: pointer;
+    }
+
+    a:not(.frame__title-back) {
+      white-space: nowrap;
+      overflow: hidden;
+      position: relative;
+    }
+
+    a:hover {
+      color: var(--color-link-hover);
+      outline: none;
+    }
+
+    /* Better focus styles from https://developer.mozilla.org/en-US/docs/Web/CSS/:focus-visible */
+    a:focus {
+      /* Provide a fallback style for browsers
+       that don't support :focus-visible */
+      outline: none;
+      background: lightgrey;
+    }
+
+    a:focus:not(:focus-visible) {
+      /* Remove the focus indicator on mouse-focus for browsers
+       that do support :focus-visible */
+      background: transparent;
+    }
+
+    a:focus-visible {
+      /* Draw a very noticeable focus style for
+       keyboard-focus on browsers that do support
+       :focus-visible */
+      outline: 2px solid red;
+      background: transparent;
+    }
+
+    .unbutton {
+      background: none;
+      border: 0;
+      padding: 0;
+      margin: 0;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .unbutton:focus {
+      outline: none;
+    }
+
+    main {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      max-width: 1560px;
+      margin: 0 auto;
+      width: 100%;
+      position: relative;
+    }
+    .frame {
+      color: var(--color-title);
+      padding: .5rem 2rem;
+      display: grid;
+      grid-template-columns: auto auto 1fr;
+      grid-template-rows: auto;
+      grid-template-areas: 'title prev sponsor';
+      justify-content: start;
+      grid-gap: 2rem;
+      align-items: start;
+      text-transform: lowercase;
+      font-size: 0.75rem;
+    }
+
+    .frame a:not(.frame__title-back)::before {
+      content: '';
+      height: 1px;
+      width: 100%;
+      background: currentColor;
+      position: absolute;
+      top: 90%;
+      transition: transform 0.3s;
+      transform-origin: 0% 50%;
+    }
+
+    .frame a:not(.frame__title-back):hover::before {
+      transform: scaleX(0);
+      transform-origin: 100% 50%;
+    }
+
+    .frame__title {
+      grid-area: title;
+      display: flex;
+    }
+
+    .frame__title-main {
+      font-size: inherit;
+      margin: 0;
+      font-weight: inherit;
+    }
+
+    .frame__title-back {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .frame__title-back span {
+      display: none;
+    }
+
+    .frame__title-back svg {
+      fill: currentColor;
+    }
+
+    .frame__prev {
+      grid-area: prev;
+      align-self: start;
+    }
+
+    .ascii {
+      color: var(--color-link);
+      position: absolute;
+      right: 0;
+      top: -1em;
+      pointer-events: none;
+      opacity: .3;
+    }
+
+    .content {
+      display: grid;
+      gap: 1rem;
+      max-width: 830px;
+      padding: 7vh 2rem 0;
+    }
+
+    dt {
+      font-weight: bold;
+    }
+
+    dd {
+      margin: 0;
+    }
+
+    @media screen and (min-width: 53em) {
+      .content {
+        grid-template-columns: 15ch 1fr;
+      }
+    }
+
+  </style>
+
+  <script>
+    document.documentElement.className = "js";
+    var supportsCssVars = function() { var e, t = document.createElement("style"); return t.innerHTML = "root: { --tmp-var: bold; }", document.head.appendChild(t), e = !!(window.CSS && window.CSS.supports && window.CSS.supports("font-weight", "var(--tmp-var)")), t.parentNode.removeChild(t), e };
+    supportsCssVars() || alert("Please view this demo in a modern browser that supports CSS Variables.");
+  </script>
+</head>
+
+<body class="loading">
+<main>
+		<pre class="ascii">
+         /\ \ \ \/_______/     ______/\      \  /\ \/ /\ \/ /\  \_____________
+        /\ \ \ \/______ /     /\    /:\\      \ ::\  /::\  /::\ /____  ____ __
+       /\ \ \ \/_______/     /:\\  /:\:\\______\::/  \::/  \::///   / /   //
+      /\ \ \ \/_______/    _/____\/:\:\:/_____ / / /\ \/ /\ \///___/ /___//___
+_____/___ \ \/_______/    /\::::::\\:\:/_____ / \ /::\  /::\ /____  ____  ____
+         \ \/_______/    /:\\::::::\\:/_____ /   \\::/  \::///   / /   / /   /
+          \/_______/    /:\:\\______\/______/_____\\/ /\ \///___/ /___/ /_____
+\          \______/    /:\:\:/_____:/\      \ ___ /  /::\ /____  ____  _/\::::
+\\__________\____/    /:\:\:/_____:/:\\      \__ /_______/____/_/___/_ /  \:::
+//__________/___/   _/____:/_____:/:\:\\______\ /                     /\  /\::
+///\          \/   /\ .----.\___:/:\:\:/_____ // \                   /  \/  \:
+///\\          \  /::\\ \_\ \\_:/:\:\:/_____ //:\ \                 /\  /\  /\
+//:/\\          \//\::\\ \ \ \\/:\:\:/_____ //:::\ \               /  \/  \/+/
+/:/:/\\_________/:\/:::\`----' \\:\:/_____ //o:/\:\ \_____________/\  /\  / /
+:/:/://________//\::/\::\_______\\:/_____ ///\_\ \:\/____________/  \/  \/+/\
+/:/:///_/_/_/_/:\/::\ \:/__  __ /:/_____ ///\//\\/:/ _____  ____/\  /\  / /  \
+:/:///_/_/_/_//\::/\:\///_/ /_//:/______/_/ :~\/::/ /____/ /___/  \/  \/+/\  /
+/:///_/_/_/_/:\/::\ \:/__  __ /:/____/\  / \\:\/:/ _____  ____/\  /\  / /  \/
+:///_/_/_/_//\::/\:\///_/ /_//:/____/\:\____\\::/ /____/ /___/  \/  \/+/\  /\
+///_/_/_/_/:\/::\ \:/__  __ /:/____/\:\/____/\\/____________/\  /\  / /  \/  \
+//_/_/_/_//\::/\:\///_/ /_//::::::/\:\/____/  /----/----/--/  \/  \/+/\  /\  /
+/_/_/_/_/:\/::\ \:/__  __ /\:::::/\:\/____/ \/____/____/__/\  /\  / /  \/  \/_
+_/_/_/_//\::/\:\///_/ /_//\:\::::\:\/____/ \_____________/  \/  \/+/\  /\  /
+/_/_/_/:\/::\ \:/__  __ /\:\:\::::\/____/   \ _ _ _ _ _ /\  /\  / /  \/  \/___
+_/_/_//\::/\:\///_/ /_//\:\:\:\              \_________/  \/  \/+/\  /\  /   /
+/_/_/:\/::\ \:/__  __ /\:\:\:\:\______________\       /\  /\  / /  \/  \/___/_
+_/_//\::/\:\///_/ /_//::\:\:\:\/______________/      /  \/  \/+/\  /\  /   /
+/_/:\/::\ \:/__  __ /::::\:\:\/______________/\     /\  /\  / /  \/  \/___/___
+_//\::/\:\///_/ /_//:\::::\:\/______________/  \   /  \/  \/+/\  /\  /   /   /
+/:\/::\ \:/__  __ /:\:\::::\/______________/    \ /\  /\  / /  \/  \/___/___/
+/\::/\:\///_/ /_//:\:\:\                         \  \/\\\/+/\  /\  /   /   /+/
+\/::\ \:/__  __ /:\:\:\:\_________________________\ ///\\\/  \/  \/___/___/ /_
+::/\:\///_/ /_//:\:\:\:\/_________________________////::\\\  /\  /   /   /+/
+::\ \:/__  __ /:\:\:\:\/_________________________/:\/____\\\/  \/___/___/ /___
+/\:\///_/ /_//:\:\:\:\/_________________________/:::\    /\/\  /   /   /+/   /
+\ \:/__  __ /:\:\:\:\/_________________________/:::::\  ///  \/___/___/ /___/_
+:\///_/ /_//:\:\:\:\/_________________________/:\:::::\///\  /   /  __________
+\:/__  __ /:\:\:\:\/_________________________/:::\:::::\/  \/___/__/\
+///_/ /_//:\:\:\:\/_________________________/:\:::\:::::\  /   /  /::\
+/__  __ /\::\:\:\/_________________________/_____::\:::::\/___/__/:/\:\
+/_/ /_//::\::\:\/_____________________/\/_/_/_/_/\  \           /::\ \:\
+_  __ /:\::\:8\/_____________________/\/\   /\_\\/\  \ 8       /:/\:\ \:\
+/ /_//\     \|______________________//\\/\::\/__\\/\  \|______/::\ \:\ \:\
+ __ /  \  \                        /:\/:\/\_______\/\        /:/\:\ \:\/::\
+/_//    8      -8  --  --  --  -- //\::/\\/_/_/_/_/_/ --  --/::\ \:\ \::/\:\
+_ /     |\  \   |________________/:\/::\///__/ /__//_______/:/\:\ \:\/::\ \:\
+__________\     \               //\::/\:/___  ___ /       /::\ \:\ \::/\:\ \:\
+::::::::::\\  \  \             /:\/::\///__/ /__//       /:/\:\ \:\/::\ \:\ \:
+		</pre>
+  <dl class="content">
+    <dt>Name</dt>
+    <dd>Ellen Ripley</dd>
+    <dt>Profession</dt>
+    <dd>Structural Engineer</dd>
+    <dt>Contact</dt>
+    <dd>Phone: (312) 555-0147 | Email: e.ripley@email.com | LinkedIn: linkedin.com/in/ellenripley</dd>
+    <dt>Bio</dt>
+    <dd>4 years experience in structural analysis, design, and construction oversight. Proficient in SAP2000, ETABS, AutoCAD, Revit Structure, and AISC/ACI code compliance. Optimized steel frame designs reducing material costs by 22% while maintaining safety factors. Detail-oriented engineer committed to structural integrity and risk mitigation. Climber, woodworker, lifelong learner in seismic design principles.</dd>
+    <dt>Employment</dt>
+    <dd>Structural Engineer, Thornton Tomasetti (2022-Present) - Lead structural design for commercial and institutional projects, conduct field inspections during construction. <br>Junior Structural Engineer, Walter P Moore (2021-2022) - Assisted in load calculations, connection design, and construction document preparation.</dd>
+    <dt>Education</dt>
+    <dd>B.S. Civil Engineering, University of Illinois at Urbana-Champaign, 2021. GPA 3.7. Relevant coursework: Structural Analysis, Steel Design, Reinforced Concrete Design.</dd>
+    <dt>Projects</dt>
+    <dd>Chicago Transit Authority Station Rehabilitation, Mid-Rise Residential Tower Foundation Design, Historic Building Seismic Retrofit Assessment</dd>
+    <dt>Awards</dt>
+    <dd>Young Engineer of the Year, ASCE Chicago Section 2024</dd>
+  </dl>
+</main>
+
+<script>
+  // Utils
+  const preloadFonts = id => {
+    return new Promise((resolve) => {
+      WebFont.load({
+        typekit: {
+          id: id
+        },
+        active: resolve
+      });
+    });
+  };
+
+  const randomNumber = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+
+  // Line Class
+  class Line {
+    position = -1;
+    cells = [];
+
+    constructor(linePosition) {
+      this.position = linePosition;
+    }
+  }
+
+  // Cell Class
+  class Cell {
+    DOM = {
+      el: null,
+    };
+    position = -1;
+    previousCellPosition = -1;
+    original;
+    state;
+    color;
+    originalColor;
+    cache;
+
+    constructor(DOM_el, {
+      position,
+      previousCellPosition
+    } = {}) {
+      this.DOM.el = DOM_el;
+      this.original = this.DOM.el.innerHTML;
+      this.state = this.original;
+      this.color = this.originalColor = getComputedStyle(document.documentElement).getPropertyValue('--color-text');
+      this.position = position;
+      this.previousCellPosition = previousCellPosition;
+    }
+
+    set(value) {
+      this.state = value;
+      this.DOM.el.innerHTML = this.state;
+    }
+  }
+
+  // TypeShuffle Class
+  class TypeShuffle {
+    DOM = {
+      el: null,
+    };
+    lines = [];
+    lettersAndSymbols = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z', '!', '@', '#', '$', '&', '*', '(', ')', '-', '_', '+', '=', '/', '[', ']', '{', '}', ';', ':', '<', '>', ',', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
+    effects = {
+      'fx6': () => this.fx6(),
+    };
+    totalChars = 0;
+
+    constructor(DOM_el) {
+      this.DOM.el = DOM_el;
+      // Apply Splitting (two times to have lines, words and chars)
+      const results = Splitting({
+        target: this.DOM.el,
+        by: 'lines'
+      })
+      results.forEach(s => Splitting({ target: s.words }));
+
+      // for every line
+      for (const [linePosition, lineArr] of results[0].lines.entries()) {
+        // create a new Line
+        const line = new Line(linePosition);
+        let cells = [];
+        let charCount = 0;
+        // for every word of each line
+        for (const word of lineArr) {
+          // for every character of each line
+          for (const char of [...word.querySelectorAll('.char')]) {
+            cells.push(
+                    new Cell(char, {
+                      position: charCount,
+                      previousCellPosition: charCount === 0 ? -1 : charCount-1
+                    })
+            );
+            ++charCount;
+          }
+        }
+        line.cells = cells;
+        this.lines.push(line);
+        this.totalChars += charCount;
+      }
+    }
+
+    clearCells() {
+      for (const line of this.lines) {
+        for (const cell of line.cells) {
+          cell.set('&nbsp;');
+        }
+      }
+    }
+
+    getRandomChar() {
+      return this.lettersAndSymbols[Math.floor(Math.random() * this.lettersAndSymbols.length)];
+    }
+
+
+    fx6() {
+      const MAX_CELL_ITERATIONS = 15;
+      let finished = 0;
+      const loop = (line, cell, iteration = 0) => {
+        cell.cache = {'state': cell.state, 'color': cell.color};
+
+        if ( iteration === MAX_CELL_ITERATIONS-1 ) {
+          cell.set(cell.original);
+
+          cell.color = cell.originalColor;
+          cell.DOM.el.style.color = cell.color;
+
+          ++finished;
+          if ( finished === this.totalChars ) {
+            this.isAnimating = false;
+          }
+        }
+        else {
+          cell.set(this.getRandomChar());
+
+          cell.color = ['#2b4539', '#61dca3', '#61b3dc'][Math.floor(Math.random() * 3)]
+          cell.DOM.el.style.color = cell.color
+        }
+
+        ++iteration;
+        if ( iteration < MAX_CELL_ITERATIONS ) {
+          setTimeout(() => loop(line, cell, iteration), randomNumber(30,110));
+        }
+      };
+
+      for (const line of this.lines) {
+        for (const cell of line.cells) {
+          setTimeout(() => loop(line, cell), (line.position+1)*80);
+        }
+      }
+    }
+
+    trigger(effect = 'fx1') {
+      if ( !(effect in this.effects) || this.isAnimating ) return;
+      this.isAnimating = true;
+      this.effects[effect]();
+    }
+  }
+
+  // Initialize
+  preloadFonts('biu0hfr').then(() => {
+    document.body.classList.remove('loading');
+
+    const textElement = document.querySelector('.content');
+
+    const ts = new TypeShuffle(textElement);
+    ts.trigger('fx6');
+
+    [...document.querySelectorAll('.effects > button')].forEach(button => {
+      button.addEventListener('click', () => {
+        ts.trigger(`fx${button.dataset.fx}`);
+      });
+    });
+
+  });
+</script>
+</body>
+</html>
